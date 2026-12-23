@@ -37,7 +37,7 @@ set -g @plugin 'alxcombo/tmux-jira-views'
 ```
 
 Then `prefix + I`. A `~/.config/tmux-jira-views/config` is created on first load: set `JIRA_URL` and your token, then reload tmux.
-Update with `prefix + U`.
+Update with `prefix + U`. To pin a release: `set -g @plugin 'alxcombo/tmux-jira-views#v0.1.0'`.
 
 ### Without TPM
 
