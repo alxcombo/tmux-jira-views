@@ -4,7 +4,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Dependencies
         run: sudo apt-get update -qq && sudo apt-get install -y -qq tmux fzf jq curl shellcheck
       - name: Lint
@@ -12,6 +12,6 @@ jobs:
       - name: Tests
         run: make test
       - name: Secrets
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
