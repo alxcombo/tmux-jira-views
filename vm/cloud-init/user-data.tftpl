@@ -1,0 +1,141 @@
+#cloud-config
+hostname: ${name}
+locale: ${locale}
+timezone: ${timezone}
+keyboard:
+  layout: ${keyboard_layout}
+users:
+  - name: ${user}
+    shell: /usr/bin/zsh
+    lock_passwd: false
+    plain_text_passwd: ${password}
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: [adm, sudo]
+    ssh_authorized_keys:
+      - ${ssh_key}
+write_files:
+  # GNOME defaults: terminal font = Nerd Font (catppuccin glyphs), no screen blanking/lock.
+  # The profile UUID is the Ubuntu default one.
+  - path: /etc/dconf/profile/user
+    content: |
+      user-db:user
+      system-db:local
+  - path: /etc/dconf/db/local.d/00-tmux-jira-vm
+    content: |
+      [org/gnome/desktop/session]
+      idle-delay=uint32 0
+
+      [org/gnome/desktop/screensaver]
+      lock-enabled=false
+
+      [org/gnome/terminal/legacy/profiles:/:b1dcc9dd-5262-4d8d-a863-c897e6d979b9]
+      font='${nerd_font_family} ${nerd_font_size}'
+      use-system-font=false
+  # Demo tmux config (same as the laptop, without the Jira part)
+  # Staged outside $HOME (root-owned parents would break ~/.config), installed by runcmd
+  - path: /usr/local/share/tmux-jira-vm/starship.toml
+    encoding: b64
+    content: ${starship_toml_b64}
+    permissions: "0644"
+  # Fake Jira (see ../fake-jira) + the tmux-jira config pointing at it
+  - path: /opt/fake-jira/server.py
+    encoding: b64
+    content: ${fake_jira_server_b64}
+    permissions: "0755"
+  - path: /opt/fake-jira/tickets.json
+    encoding: b64
+    content: ${fake_jira_tickets_b64}
+    permissions: "0644"
+  - path: /etc/systemd/system/fake-jira.service
+    content: |
+      [Unit]
+      Description=Fake Jira for tmux-jira tests
+      After=network.target
+      [Service]
+      DynamicUser=yes
+      ExecStart=/usr/bin/python3 /opt/fake-jira/server.py --port 8080
+      Restart=on-failure
+      [Install]
+      WantedBy=multi-user.target
+  - path: /usr/local/share/tmux-jira-vm/tmux-jira.config
+    encoding: b64
+    content: ${tmux_jira_config_b64}
+    permissions: "0644"
+  - path: /usr/local/share/tmux-jira-vm/tmux-new-session.sh
+    encoding: b64
+    content: ${tmux_new_session_b64}
+    permissions: "0755"
+  - path: /usr/local/share/tmux-jira-vm/ghostty.conf
+    encoding: b64
+    content: ${ghostty_conf_b64}
+    permissions: "0644"
+  - path: /home/${user}/.zshrc
+    encoding: b64
+    content: ${zshrc_b64}
+    owner: ${user}:${user}
+    permissions: "0644"
+    defer: true
+  - path: /home/${user}/.tmux.conf
+    encoding: b64
+    content: ${tmux_conf_b64}
+    owner: ${user}:${user}
+    permissions: "0644"
+    defer: true   # the user does not exist yet at the write_files stage
+package_update: true
+package_upgrade: ${upgrade_packages}   # the cloud image is a snapshot: upgrade at first boot, the final reboot applies a new kernel
+packages:
+  - ${desktop_package}
+  - language-pack-fr
+  - language-pack-gnome-fr
+  - qemu-guest-agent
+  - spice-vdagent
+  - zsh
+  - tmux
+  - zoxide
+  - build-essential
+  - unzip
+  - fzf
+  - jq
+  - curl
+  - git
+  - xclip
+  - wl-clipboard
+  - xdg-utils
+  - unzip
+  - fontconfig
+  - python3-yaml   # tmux-which-key
+  - firefox
+runcmd:
+  # TPM + the plugins declared in ~/.tmux.conf (headless)
+  - sudo -u ${user} -H git clone --depth 1 https://github.com/tmux-plugins/tpm /home/${user}/.tmux/plugins/tpm
+  - sudo -u ${user} -H bash -c 'tmux new-session -d -s boot && ~/.tmux/plugins/tpm/bin/install_plugins; tmux kill-server' || true
+  - mkdir -p /usr/local/share/fonts/${nerd_font_archive}NF
+  - curl -fsSL -o /tmp/nerdfont.zip https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${nerd_font_archive}.zip
+  - unzip -oq /tmp/nerdfont.zip -d /usr/local/share/fonts/${nerd_font_archive}NF && fc-cache -f
+  - dconf update
+  # starship prompt (binary pinned, config copied as the user so ~/.config stays user-owned)
+  - curl -fsSL https://github.com/starship/starship/releases/download/v${starship_version}/starship-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /usr/local/bin starship
+  - sudo -u ${user} -H install -D -m 0644 /usr/local/share/tmux-jira-vm/starship.toml /home/${user}/.config/starship.toml
+  - sudo -u ${user} -H install -D -m 0755 /usr/local/share/tmux-jira-vm/tmux-new-session.sh /home/${user}/.config/tmux/scripts/tmux-new-session.sh
+  # Neovim (release tarball, Ubuntu's is too old for LazyVim) + LazyVim starter as the LazyVim NVIM_APPNAME
+  - curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz | tar xz -C /opt
+  - ln -sfn /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+  - sudo -u ${user} -H git clone --depth 1 https://github.com/LazyVim/starter /home/${user}/.config/LazyVim
+  - sudo -u ${user} -H rm -rf /home/${user}/.config/LazyVim/.git
+  - sudo -u ${user} -H env NVIM_APPNAME=LazyVim nvim --headless "+Lazy! sync" +qa || true
+  # demo vault for the "Obsidian" window of tmux-new-session.sh (z vault-obsidian)
+  - sudo -u ${user} -H bash -c 'mkdir -p ~/vault-obsidian && echo "# Demo vault" > ~/vault-obsidian/README.md && zoxide add ~/vault-obsidian'
+  - systemctl daemon-reload && systemctl enable --now fake-jira
+  # install.sh keeps an existing config: this one points at the fake Jira
+  - sudo -u ${user} -H install -D -m 0600 /usr/local/share/tmux-jira-vm/tmux-jira.config /home/${user}/.config/tmux-jira/config
+  # Ghostty (snap, classic) + the laptop config
+  - snap wait system seed.loaded
+  - snap install ghostty --classic --channel=${ghostty_snap_channel}
+  - sudo -u ${user} -H install -D -m 0644 /usr/local/share/tmux-jira-vm/ghostty.conf /home/${user}/.config/ghostty/config
+  - systemctl enable --now qemu-guest-agent
+  - systemctl set-default graphical.target
+  - touch /var/lib/cloud/instance/tmux-jira-provisioned
+power_state:
+  mode: reboot
+  message: desktop installed, rebooting into GDM
+  condition: true

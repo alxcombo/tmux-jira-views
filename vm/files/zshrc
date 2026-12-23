@@ -1,0 +1,13 @@
+# Minimal zsh config for the test VM
+export PATH="$HOME/.local/bin:$PATH"
+
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+
+autoload -Uz compinit && compinit
+
+eval "$(starship init zsh)"
+eval "$(zoxide init zsh)"
+alias nvim-lazy="NVIM_APPNAME=LazyVim nvim"

@@ -1,0 +1,29 @@
+# ~/.config/tmux-jira/config  (sourced by bash)
+
+# --- Required -------------------------------------------------------------
+JIRA_URL="https://jira.example.com"
+
+# Personal Access Token (Jira Server / Data Center, "Bearer" auth).
+# Either export JIRA_PERSONAL_TOKEN, or give a command that prints it:
+#JIRA_TOKEN_CMD="pass show jira/personal-token"
+#JIRA_TOKEN_CMD="secret-tool lookup service jira"
+
+# --- Optional -------------------------------------------------------------
+# Proxy used ONLY when Jira is not directly reachable (VPN vs office network)
+#JIRA_PROXY="http://proxy.example.com:8080"
+
+# Label that separates "current" from "waiting" tickets
+JIRA_WAITING_LABEL="waiting"
+
+# Statuses hidden from the current/waiting views (comma-separated)
+#JIRA_EXCLUDED_STATUSES="Waiting for customer, Awaiting approval"
+
+# Command run on Ctrl+D with the ticket key (e.g. a CLI that shows full details)
+#JIRA_DETAIL_CMD="jira-show"
+
+JIRA_MAX_RESULTS=50
+JIRA_COUNTS_CACHE_TTL=300   # seconds
+
+# Override any view's JQL, or add your own (then bind it with: jira-list.sh <name>)
+#JIRA_JQL_CURRENT='assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC'
+#JIRA_JQL_MYTEAM='project = ABC AND resolution = Unresolved ORDER BY updated DESC'

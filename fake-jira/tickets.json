@@ -1,0 +1,63 @@
+[
+  {"key": "DEMO-101", "summary": "Certificate renewal fails on staging gateway", "type": "Bug", "priority": "High",
+   "status": "In Progress", "assignee": "me", "reporter": "alice", "labels": ["infra"], "created": 12, "updated": 0,
+   "description": "The staging gateway rejects the renewed certificate.\n\nSteps:\n1. Renew the certificate\n2. Reload the gateway\n3. Observe the TLS handshake error\n\nExpected: handshake succeeds.\nActual: 'unknown ca'.",
+   "comments": [
+     {"when": 3, "by": "alice", "body": "Seen again this morning, same error."},
+     {"when": 1, "by": "bob", "body": "Intermediate chain looks incomplete."},
+     {"when": "lastwork", "by": "me", "body": "Chain fixed on staging, waiting for validation."}],
+   "history": [
+     {"when": "lastwork", "by": "me", "items": [["status", "Open", "In Progress"]]},
+     {"when": 5, "by": "alice", "items": [["priority", "Medium", "High"]]}],
+   "my_activity": ["status", "comment"]},
+
+  {"key": "DEMO-102", "summary": "Add retry on the export job", "type": "Story", "priority": "Medium",
+   "status": "Open", "assignee": "me", "reporter": "bob", "labels": [], "created": 9, "updated": 2,
+   "description": "The nightly export fails when the storage API times out.\nAdd an exponential backoff (max 3 retries).",
+   "subtasks": [{"key": "DEMO-103", "fields": {"status": {"name": "To Do"}}}],
+   "comments": [{"when": "lastwork", "by": "me", "body": "I will start with the HTTP client wrapper."}],
+   "my_activity": ["comment"]},
+
+  {"key": "DEMO-103", "summary": "Backoff helper for the HTTP client", "type": "Sub-task", "priority": "Medium",
+   "status": "To Do", "assignee": "me", "reporter": "me", "labels": [], "created": 8, "updated": 6,
+   "parent": {"key": "DEMO-102", "fields": {"summary": "Add retry on the export job"}},
+   "description": "Implement the backoff helper used by DEMO-102."},
+
+  {"key": "DEMO-104", "summary": "Document the rollback procedure", "type": "Task", "priority": "Low",
+   "status": "To Do", "assignee": "me", "reporter": "alice", "labels": ["docs"], "created": 30, "updated": 14,
+   "description": "Write the runbook section about rolling back a release."},
+
+  {"key": "DEMO-110", "summary": "Quota increase request for project Alpha", "type": "Task", "priority": "Medium",
+   "status": "In Progress", "assignee": "me", "reporter": "carol", "labels": ["waiting"], "created": 15, "updated": 1,
+   "description": "Waiting for the capacity team to confirm the new quota.",
+   "history": [{"when": "lastwork", "by": "me", "items": [["labels", "none", "waiting"]]}]},
+
+  {"key": "DEMO-111", "summary": "Vendor answer about the API deprecation", "type": "Task", "priority": "Low",
+   "status": "Open", "assignee": "me", "reporter": "me", "labels": ["waiting", "vendor"], "created": 21, "updated": 4,
+   "description": "Asked the vendor for the deprecation timeline.",
+   "comments": [{"when": 4, "by": "me", "body": "Mail sent, reminder planned next week."}]},
+
+  {"key": "DEMO-120", "summary": "Customer validation of the new dashboard", "type": "Task", "priority": "Medium",
+   "status": "Waiting for customer", "assignee": "me", "reporter": "me", "labels": [], "created": 10, "updated": 3,
+   "description": "Hidden from current/waiting when JIRA_EXCLUDED_STATUSES contains this status."},
+
+  {"key": "DEMO-121", "summary": "Change approval for the maintenance window", "type": "Change", "priority": "High",
+   "status": "Awaiting approval", "assignee": "me", "reporter": "dave", "labels": [], "created": 6, "updated": 1,
+   "description": "Hidden from current/waiting when JIRA_EXCLUDED_STATUSES contains this status."},
+
+  {"key": "DEMO-090", "summary": "Rotate the monitoring credentials", "type": "Task", "priority": "Medium",
+   "status": "Done", "resolution": "Done", "assignee": "me", "reporter": "alice", "labels": ["security"], "created": 40, "updated": 20,
+   "description": "Done. Only visible in the 'all' view."},
+
+  {"key": "DEMO-130", "summary": "Investigate slow queries on the reporting database", "type": "Bug", "priority": "Medium",
+   "status": "In Progress", "assignee": "alice", "previous_assignee": "me", "reporter": "bob", "labels": [], "created": 25, "updated": 2,
+   "description": "Handed over to Alice. Shows up in the 'involved' view."},
+
+  {"key": "DEMO-140", "summary": "Improve the onboarding checklist", "type": "Story", "priority": "Low",
+   "status": "Open", "assignee": "bob", "reporter": "me", "labels": [], "created": 18, "updated": 5,
+   "description": "Reported by me, assigned to Bob. Shows up in the 'watching' view."},
+
+  {"key": "DEMO-141", "summary": "Plan the database major upgrade", "type": "Epic", "priority": "High",
+   "status": "In Progress", "assignee": "carol", "reporter": "dave", "watchers": ["me"], "labels": ["planning"], "created": 50, "updated": 1,
+   "description": "Watched by me. Shows up in the 'watching' view."}
+]
