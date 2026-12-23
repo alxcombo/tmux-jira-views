@@ -15,5 +15,5 @@ JIRA_EXCLUDED_STATUSES="Waiting for customer, Awaiting approval"
 ```
 
 JQL is not parsed: each tmux-jira view is recognised by markers, so custom JQL overrides are not supported.
-The seed data covers every view (current, waiting, all, involved, watching, yesterday) plus tickets hidden by status.
+The seed data (27 tickets, ~110 comments, with changelogs) covers every view (current, waiting, all, involved, watching, yesterday) plus tickets hidden by status. Some tickets have long descriptions and comments to exercise the preview truncation.
 Restart the server to refresh the relative dates.
