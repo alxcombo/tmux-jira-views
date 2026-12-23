@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2317,SC2034  # functions are called indirectly by check; JIRA_JQL_MYTEAM is read by jira-lib
+# shellcheck disable=SC2317,SC2329,SC2034  # functions are called indirectly by check; JIRA_JQL_MYTEAM is read by jira-lib
 # Automated tests against the fake Jira. No real Jira, no real tmux config touched.
 # Usage: tests/run.sh
 set -uo pipefail
