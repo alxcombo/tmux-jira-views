@@ -27,3 +27,9 @@ JIRA_COUNTS_CACHE_TTL=300   # seconds
 # Override any view's JQL, or add your own (then bind it with: jira-list.sh <name>)
 #JIRA_JQL_CURRENT='assignee = currentUser() AND resolution = Unresolved ORDER BY updated DESC'
 #JIRA_JQL_MYTEAM='project = ABC AND resolution = Unresolved ORDER BY updated DESC'
+
+# Command bound to Ctrl+D in the popups (receives the ticket key)
+#JIRA_DETAIL_CMD="my-jira-viewer"
+
+# Bash snippet run after Ctrl+Y copies a key to the clipboard ($1 is the key), e.g. a desktop notification
+#JIRA_COPY_HOOK='notify-send "Jira" "$1 copied"'

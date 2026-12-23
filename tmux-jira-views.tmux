@@ -27,11 +27,14 @@ popup "$(opt @jira-views-key-yesterday C-y)" "jira-yesterday.sh"
 tmux bind-key "$(opt @jira-views-key-refresh C-u)" \
   run-shell -b "$QDIR/scripts/jira-counts.sh --refresh >/dev/null" \\\; display-message "Jira counts updating..."
 
-# Status bar counters: catppuccin module if catppuccin-tmux is installed, else plain status-right.
+# Status bar counters. The catppuccin module (jira_counts) is linked whenever catppuccin-tmux is installed.
+# @jira-views-status: "auto" (default) adds the counters to the catppuccin modules or to the plain status-right,
+# "manual" leaves the status bar alone (use the jira_counts module yourself).
 # With catppuccin, declare this plugin before it in tmux.conf.
 CATP="${TMUX_PLUGIN_MANAGER_PATH:-$HOME/.tmux/plugins}/catppuccin-tmux/custom"
+[[ -d "$CATP" ]] && ln -sf "$DIR/tmux/catppuccin-jira_counts.sh" "$CATP/jira_counts.sh"
+[[ "$(opt @jira-views-status auto)" == auto ]] || exit 0
 if [[ -d "$CATP" ]]; then
-  ln -sf "$DIR/tmux/catppuccin-jira_counts.sh" "$CATP/jira_counts.sh"
   mods="$(tmux show-option -gqv @catppuccin_status_modules_right)"
   [[ "$mods" == *jira_counts* ]] || tmux set-option -g @catppuccin_status_modules_right "${mods/date_time/jira_counts date_time}"
 elif [[ "$(tmux show-option -gqv status-right)" != *jira-counts.sh* ]]; then

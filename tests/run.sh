@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2317,SC2329,SC2034,SC2030,SC2031  # functions are called indirectly by check; JIRA_JQL_MYTEAM is read by jira-lib
+# shellcheck disable=SC2317,SC2329,SC2034,SC2030,SC2031,SC2016  # functions are called indirectly by check; JIRA_JQL_MYTEAM is read by jira-lib
 # Automated tests against the fake Jira. No real Jira, no real tmux config touched.
 # Usage: tests/run.sh
 set -uo pipefail
@@ -12,6 +12,7 @@ fail=0 total=0
 cleanup() {
   [[ -n "$FAKE_PID" ]] && kill "$FAKE_PID" 2>/dev/null
   TMUX_TMPDIR="$T/tmux" tmux kill-server 2>/dev/null
+  TMUX_TMPDIR="$T/tmux2" tmux kill-server 2>/dev/null
   rm -rf "$T"
 }
 trap cleanup EXIT
@@ -81,6 +82,31 @@ check "entry point creates the config" test -f "$XDG_CONFIG_HOME/tmux-jira-views
 check "counters added to status-right" has "$(tmux show -gv status-right)" "jira-counts.sh"
 tmux run-shell "'$T/plugin dir/tmux-jira-views.tmux'"
 check "reloading does not duplicate the counters" test "$(tmux show -gv status-right | grep -o 'jira-counts.sh' | wc -l)" -eq 1
+
+# manual status mode (own isolated server): the module is linked but the bar is left alone
+manual_mode() (
+  export TMUX_TMPDIR="$T/tmux2"; mkdir -p "$TMUX_TMPDIR" "$T/plugins/catppuccin-tmux/custom"
+  tmux -f /dev/null new-session -d -s m
+  tmux set-option -g @jira-views-status manual
+  tmux set-environment -g TMUX_PLUGIN_MANAGER_PATH "$T/plugins"
+  tmux run-shell "'$T/plugin dir/tmux-jira-views.tmux'"
+)
+manual_mode
+status_untouched() { [[ "$(TMUX_TMPDIR="$T/tmux2" tmux show -gv status-right)" != *jira-counts.sh* ]]; }
+modules_untouched() { [[ -z "$(TMUX_TMPDIR="$T/tmux2" tmux show -gqv @catppuccin_status_modules_right)" ]]; }
+check "manual mode links the catppuccin module" test -L "$T/plugins/catppuccin-tmux/custom/jira_counts.sh"
+check "manual mode leaves the status bar alone" status_untouched
+check "manual mode does not touch the catppuccin modules" modules_untouched
+TMUX_TMPDIR="$T/tmux2" tmux kill-server 2>/dev/null
+
+# copy hook (clipboard tools are stubbed: never touch the real clipboard)
+mkdir -p "$T/stubs"
+for c in wl-copy xclip pbcopy; do printf '#!/bin/sh\ncat >"%s"\n' "$T/clip.out" >"$T/stubs/$c"; chmod +x "$T/stubs/$c"; done
+cp "$TMUX_JIRA_VIEWS_CONFIG" "$T/config-hook"
+echo 'JIRA_COPY_HOOK='"'"'printf "%s" "$1" >"$HOOK_OUT"'"'" >>"$T/config-hook"
+PATH="$T/stubs:$PATH" HOOK_OUT="$T/hook.out" TMUX_JIRA_VIEWS_CONFIG="$T/config-hook" "$ROOT/scripts/jira-copy-key.sh" DEMO-101 </dev/null
+check "the key is copied to the clipboard" test "$(cat "$T/clip.out" 2>/dev/null)" = "DEMO-101"
+check "JIRA_COPY_HOOK receives the key" test "$(cat "$T/hook.out" 2>/dev/null)" = "DEMO-101"
 
 # --- install.sh ---
 printf 'run %s\n' "'~/.tmux/plugins/tpm/tpm'" >"$T/tmux.conf"

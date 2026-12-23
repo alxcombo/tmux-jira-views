@@ -59,6 +59,7 @@ All optional, set in tmux.conf before the plugin is loaded. Keys are used after 
 | `@jira-views-key-current` / `-waiting` / `-all` / `-watching` / `-involved` / `-yesterday` | `C-j` / `C-w` / `C-a` / `C-r` / `C-i` / `C-y` |
 | `@jira-views-key-refresh` | `C-u` |
 | `@jira-views-width` / `@jira-views-height` | `90%` / `80%` |
+| `@jira-views-status` | `auto` adds the counters to the status bar; `manual` only links the catppuccin `jira_counts` module and leaves the bar to you |
 
 Note: terminals send `C-i` as `Tab`, so the *involved* binding ends up on `prefix + Tab`.
 
@@ -76,6 +77,7 @@ Note: terminals send `C-i` as `Tab`, so the *involved* binding ends up on `prefi
 | `JIRA_WAITING_LABEL` | Label splitting *current* from *waiting* |
 | `JIRA_EXCLUDED_STATUSES` | Statuses hidden from current/waiting |
 | `JIRA_DETAIL_CMD` | Command bound to `Ctrl+D` |
+| `JIRA_COPY_HOOK` | Bash snippet run after `Ctrl+Y` copies a key (`$1` is the key), e.g. a notification |
 | `JIRA_JQL_<VIEW>` | Override or add a view (`jira-list.sh <view>`) |
 
 ### Custom view example
