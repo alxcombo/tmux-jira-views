@@ -24,10 +24,10 @@ Defaults (`variables.tf`): 4 GB RAM, 4 vCPU, 30 GB disk, user/password `tester`/
 cloud-init (`cloud-init/user-data.tftpl`) provisions a laptop-like environment:
 GNOME, fr locale/keyboard, zsh, JetBrainsMono Nerd Font set in GNOME Terminal (needed by the catppuccin glyphs), **Ghostty** (snap, `files/ghostty.conf`, Catppuccin Mocha), a minimal `.zshrc` with the **starship** prompt (`files/starship.toml`, same as the laptop), and **the same tmux setup as the laptop minus the Jira part**:
 `files/tmux.conf` → `~/.tmux.conf` (prefix `C-q`, vi mode, catppuccin theme, …), TPM cloned and its 8 plugins installed headless.
-tmux-jira itself is *not* installed: that is what we test.
+tmux-jira-views is declared as a TPM plugin (`alxcombo/tmux-jira-views`) and installed from GitHub at provisioning.
 
 ```bash
-./push.sh --install    # push the repo into the VM and (re)install it through TPM
+./push.sh --install    # dev loop: copy the local working tree over the TPM-installed plugin and reload tmux
 ```
 
 A **fake Jira** (`../fake-jira`, systemd service on `localhost:8080`) is provisioned too, and `~/.config/tmux-jira/config` already points at it (token `fake-token`): the plugin keeps that config, so the popups show demo tickets right away.

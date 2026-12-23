@@ -3,7 +3,7 @@ VM   ?= tmux-jira-test
 VIRSH = virsh -c qemu:///system
 TF    = terraform -chdir=vm
 
-.PHONY: help install lint test secrets fake-jira vm-create vm-destroy vm-start vm-stop vm-install vm-ip
+.PHONY: help install lint test secrets fake-jira vm-create vm-destroy vm-start vm-stop vm-dev vm-ip
 
 help:
 	@echo "install      installe tmux-jira (--link)"
@@ -15,7 +15,7 @@ help:
 	@echo "vm-destroy   detruit la VM (terraform destroy)"
 	@echo "vm-start     demarre la VM existante"
 	@echo "vm-stop      arrete la VM proprement"
-	@echo "vm-install   pousse le depot dans la VM et le reinstalle via TPM"
+	@echo "vm-dev   copie l'arbre local dans la VM (dev) et recharge tmux"
 	@echo "vm-ip        affiche l'IP de la VM"
 
 install:
@@ -47,7 +47,7 @@ vm-start:
 vm-stop:
 	$(VIRSH) shutdown $(VM)
 
-vm-install:
+vm-dev:
 	cd vm && ./push.sh --install
 
 vm-ip:
