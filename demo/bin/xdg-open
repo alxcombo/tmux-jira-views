@@ -1,0 +1,3 @@
+#!/bin/sh
+# demo shim: do not open a real browser while recording
+exit 0

@@ -2,14 +2,7 @@
 
 Your Jira tickets one keystroke away in tmux: fuzzy-searchable popups with a live ticket preview, plus ticket counters in the status bar.
 
-```
- prefix + C-j   ┌──────────────────────────── popup ────────────────────────────┐
-                │ > _                          │ Key: AB-123  Status: In Progress │
-                │ AB-123 | In Progress | …     │ Summary: …                       │
-                │ AB-101 | Open        | …     │ Description / last change /      │
-                │                              │ last 3 comments                  │
-                └───────────────────────────────────────────────────────────────┘
-```
+![Popups with live preview, search and the status-bar counters](docs/views.gif)
 
 ## Features
 
@@ -107,7 +100,7 @@ Install the plugins first (`prefix + I`), then reload tmux.
 
 ## Development
 
-`make test` (automated tests against the fake Jira, in an isolated tmux), `make lint` (shellcheck), `make secrets` (gitleaks). The Terraform test VM is in [`vm/`](vm).
+`make test` (automated tests against the fake Jira, in an isolated tmux), `make lint` (shellcheck), `make secrets` (gitleaks), `make demo` (re-records `docs/views.gif` with [vhs](https://github.com/charmbracelet/vhs) and `ttyd`; `demo/start.sh` opens the same isolated demo by hand). The Terraform test VM is in [`vm/`](vm).
 
 ## Roadmap
 
