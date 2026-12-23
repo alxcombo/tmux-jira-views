@@ -1,0 +1,4 @@
+# Shell used inside the recorded demo: starship prompt (same config as the VM), neutral identity.
+export USER=demo LOGNAME=demo
+export STARSHIP_CONFIG="${STARSHIP_CONFIG:-$(dirname "${BASH_SOURCE[0]}")/../vm/files/starship.toml}"
+if command -v starship >/dev/null; then eval "$(starship init bash)"; else PS1='$ '; fi

@@ -2,6 +2,7 @@
 Output docs/views.gif
 
 Set Shell "bash"
+Set FontFamily "JetBrainsMono Nerd Font Mono"
 Set FontSize 17
 Set Width 1600
 Set Height 900
@@ -18,7 +19,7 @@ Show
 
 Sleep 1s
 # current tickets
-Ctrl+B
+Ctrl+Q
 Ctrl+J
 Sleep 1.5s
 Down
@@ -37,7 +38,7 @@ Escape
 Sleep 700ms
 
 # waiting
-Ctrl+B
+Ctrl+Q
 Ctrl+W
 Sleep 2s
 Down
@@ -46,14 +47,14 @@ Escape
 Sleep 700ms
 
 # involved (prefix + Tab)
-Ctrl+B
+Ctrl+Q
 Tab
 Sleep 2s
 Escape
 Sleep 700ms
 
 # yesterday
-Ctrl+B
+Ctrl+Q
 Ctrl+Y
 Sleep 2.5s
 Escape
