@@ -2,8 +2,11 @@
 # shellcheck disable=SC2034  # defaults below are used by the scripts that source this library
 # Shared helpers: config loading, auth, optional proxy, API calls, clipboard.
 
-TMUX_JIRA_CONFIG="${TMUX_JIRA_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira/config}"
-TMUX_JIRA_SCRIPTS="${TMUX_JIRA_SCRIPTS:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
+TMUX_JIRA_VIEWS_CONFIG="${TMUX_JIRA_VIEWS_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira-views/config}"
+# Before the rename the config lived in ~/.config/tmux-jira: keep reading it if it is the only one
+_legacy_config="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira/config"
+[[ -f "$TMUX_JIRA_VIEWS_CONFIG" || ! -f "$_legacy_config" ]] || TMUX_JIRA_VIEWS_CONFIG="$_legacy_config"
+TMUX_JIRA_VIEWS_SCRIPTS="${TMUX_JIRA_VIEWS_SCRIPTS:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
 
 # Defaults (overridable in the config file)
 JIRA_URL=""
@@ -17,11 +20,11 @@ JIRA_COUNTS_CACHE_TTL=300
 JIRA_VIEWS="current waiting all involved watching"
 
 # shellcheck disable=SC1090
-[[ -f "$TMUX_JIRA_CONFIG" ]] && source "$TMUX_JIRA_CONFIG"
+[[ -f "$TMUX_JIRA_VIEWS_CONFIG" ]] && source "$TMUX_JIRA_VIEWS_CONFIG"
 
-jira_die() { echo "tmux-jira: $*" >&2; read -r -n 1 -t 5 -p "(press a key)" _ 2>/dev/null; exit 1; }
+jira_die() { echo "tmux-jira-views: $*" >&2; read -r -n 1 -t 5 -p "(press a key)" _ 2>/dev/null; exit 1; }
 
-[[ -n "$JIRA_URL" ]] || jira_die "JIRA_URL not set (see $TMUX_JIRA_CONFIG)"
+[[ -n "$JIRA_URL" ]] || jira_die "JIRA_URL not set (see $TMUX_JIRA_VIEWS_CONFIG)"
 
 JIRA_TOKEN="${JIRA_PERSONAL_TOKEN:-}"
 [[ -z "$JIRA_TOKEN" && -n "$JIRA_TOKEN_CMD" ]] && JIRA_TOKEN="$(eval "$JIRA_TOKEN_CMD" 2>/dev/null)"
@@ -84,10 +87,10 @@ jira_fzf() {
   [[ -n "$JIRA_DETAIL_CMD" ]] && detail_bind=(--bind "ctrl-d:become($JIRA_DETAIL_CMD {1})") && header+=" | Ctrl+D=Detail"
   fzf --reverse --ansi \
     --header="$header | Enter=Open | Ctrl+Y=Yank" \
-    --preview "$TMUX_JIRA_SCRIPTS/jira-preview.sh {1}" \
+    --preview "$TMUX_JIRA_VIEWS_SCRIPTS/jira-preview.sh {1}" \
     --preview-window=right:60%:wrap \
     --bind "enter:execute-silent($opener $JIRA_URL/browse/{1})" \
-    --bind "ctrl-y:execute-silent($TMUX_JIRA_SCRIPTS/jira-copy-key.sh {1})+abort" \
+    --bind "ctrl-y:execute-silent($TMUX_JIRA_VIEWS_SCRIPTS/jira-copy-key.sh {1})+abort" \
     --bind "pgdn:preview-page-down" --bind "pgup:preview-page-up" \
     "${detail_bind[@]}" "$@"
 }

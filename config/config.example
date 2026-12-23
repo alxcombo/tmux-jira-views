@@ -1,4 +1,4 @@
-# ~/.config/tmux-jira/config  (sourced by bash)
+# ~/.config/tmux-jira-views/config  (sourced by bash)
 
 # --- Required -------------------------------------------------------------
 JIRA_URL="https://jira.example.com"

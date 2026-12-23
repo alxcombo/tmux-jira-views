@@ -30,7 +30,7 @@ tmux-jira-views is declared as a TPM plugin (`alxcombo/tmux-jira-views`) and ins
 ./push.sh --install    # dev loop: copy the local working tree over the TPM-installed plugin and reload tmux
 ```
 
-A **fake Jira** (`../fake-jira`, systemd service on `localhost:8080`) is provisioned too, and `~/.config/tmux-jira/config` already points at it (token `fake-token`): the plugin keeps that config, so the popups show demo tickets right away.
+A **fake Jira** (`../fake-jira`, systemd service on `localhost:8080`) is provisioned too, and `~/.config/tmux-jira-views/config` already points at it (token `fake-token`): the plugin keeps that config, so the popups show demo tickets right away.
 
 Packages are upgraded at first boot (`upgrade_packages`, default `true`); set it to `false` for a faster but staler VM.
 

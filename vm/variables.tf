@@ -5,7 +5,7 @@ variable "libvirt_uri" {
 
 variable "name" {
   type    = string
-  default = "tmux-jira-test"
+  default = "tmux-jira-views-test"
 }
 
 variable "memory_mb" {

@@ -1,12 +1,12 @@
-IMG  ?= $(HOME)/.cache/tmux-jira-vm/base.img
-VM   ?= tmux-jira-test
+IMG  ?= $(HOME)/.cache/tmux-jira-views-vm/base.img
+VM   ?= tmux-jira-views-test
 VIRSH = virsh -c qemu:///system
 TF    = terraform -chdir=vm
 
 .PHONY: help install lint test demo secrets fake-jira vm-create vm-destroy vm-start vm-stop vm-dev vm-ip
 
 help:
-	@echo "install      installe tmux-jira (--link)"
+	@echo "install      installe tmux-jira-views (--link)"
 	@echo "test         lance les tests automatises (faux Jira, tmux isole)"
 	@echo "demo         enregistre docs/views.gif (vhs + ttyd requis)"
 	@echo "lint         shellcheck sur tous les scripts"

@@ -36,7 +36,7 @@ Optional: `wl-copy` / `xclip` / `pbcopy` (clipboard), a secret manager such as `
 set -g @plugin 'alxcombo/tmux-jira-views'
 ```
 
-Then `prefix + I`. A `~/.config/tmux-jira/config` is created on first load: set `JIRA_URL` and your token, then reload tmux.
+Then `prefix + I`. A `~/.config/tmux-jira-views/config` is created on first load: set `JIRA_URL` and your token, then reload tmux.
 Update with `prefix + U`.
 
 ### Without TPM
@@ -44,10 +44,10 @@ Update with `prefix + U`.
 ```bash
 git clone https://github.com/alxcombo/tmux-jira-views && cd tmux-jira-views
 ./install.sh            # add --deps to install tmux/fzf/jq/curl (apt or brew)
-$EDITOR ~/.config/tmux-jira/config   # set JIRA_URL and your token
+$EDITOR ~/.config/tmux-jira-views/config   # set JIRA_URL and your token
 ```
 
-The installer is idempotent: it copies the plugin to `~/.config/tmux-jira/plugin`, creates the config from the example (never overwrites it), adds a marked `run-shell` block to your tmux.conf (before TPM's `run` line if present) and reloads tmux.
+The installer is idempotent: it copies the plugin to `~/.config/tmux-jira-views/plugin`, creates the config from the example (never overwrites it), adds a marked `run-shell` block to your tmux.conf (before TPM's `run` line if present) and reloads tmux.
 Options: `--link` (use this checkout instead of a copy), `--no-reload`, `--tmux-conf FILE`, `--uninstall` (keeps your config).
 
 ### Options
@@ -64,7 +64,9 @@ Note: terminals send `C-i` as `Tab`, so the *involved* binding ends up on `prefi
 
 ## Configuration
 
-`~/.config/tmux-jira/config` (see [`config/config.example`](config/config.example)):
+`~/.config/tmux-jira-views/config` (see [`config/config.example`](config/config.example)). Before the rename the config lived in `~/.config/tmux-jira/config`: it is still read if it is the only one, you can move it when convenient.
+
+
 
 | Variable | Purpose |
 |---|---|

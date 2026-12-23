@@ -8,10 +8,10 @@
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
-DEST="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira"
+DEST="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira-views"
 TMUX_CONF="$HOME/.tmux.conf"
 [[ -f "$TMUX_CONF" ]] || { [[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf" ]] && TMUX_CONF="${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"; }
-MARK_BEGIN="# >>> tmux-jira >>>"; MARK_END="# <<< tmux-jira <<<"
+MARK_BEGIN="# >>> tmux-jira-views >>>"; MARK_END="# <<< tmux-jira-views <<<"
 LINK=0; DEPS=0; UNINSTALL=0; RELOAD=1
 
 while (($#)); do
@@ -28,7 +28,7 @@ say() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }
 if ((UNINSTALL)); then
   rm -rf "$DEST/plugin" "$DEST/scripts" "$DEST/jira.tmux.conf" "$DEST/catppuccin-jira_counts.sh"
   rm -f "${TMUX_PLUGIN_MANAGER_PATH:-$HOME/.tmux/plugins}/catppuccin-tmux/custom/jira_counts.sh"
-  if [[ -f "$TMUX_CONF" ]]; then sed -i "/$MARK_BEGIN/,/$MARK_END/d" "$TMUX_CONF"; fi
+  if [[ -f "$TMUX_CONF" ]]; then sed -i -e "/$MARK_BEGIN/,/$MARK_END/d" -e '/# >>> tmux-jira >>>/,/# <<< tmux-jira <<</d' "$TMUX_CONF"; fi
   say "Removed. Your config ($DEST/config) was kept."
   exit 0
 fi

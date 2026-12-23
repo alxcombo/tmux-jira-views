@@ -20,7 +20,7 @@ write_files:
     content: |
       user-db:user
       system-db:local
-  - path: /etc/dconf/db/local.d/00-tmux-jira-vm
+  - path: /etc/dconf/db/local.d/00-tmux-jira-views-vm
     content: |
       [org/gnome/desktop/session]
       idle-delay=uint32 0
@@ -33,11 +33,11 @@ write_files:
       use-system-font=false
   # Demo tmux config (same as the laptop, without the Jira part)
   # Staged outside $HOME (root-owned parents would break ~/.config), installed by runcmd
-  - path: /usr/local/share/tmux-jira-vm/starship.toml
+  - path: /usr/local/share/tmux-jira-views-vm/starship.toml
     encoding: b64
     content: ${starship_toml_b64}
     permissions: "0644"
-  # Fake Jira (see ../fake-jira) + the tmux-jira config pointing at it
+  # Fake Jira (see ../fake-jira) + the tmux-jira-views config pointing at it
   - path: /opt/fake-jira/server.py
     encoding: b64
     content: ${fake_jira_server_b64}
@@ -49,7 +49,7 @@ write_files:
   - path: /etc/systemd/system/fake-jira.service
     content: |
       [Unit]
-      Description=Fake Jira for tmux-jira tests
+      Description=Fake Jira for tmux-jira-views tests
       After=network.target
       [Service]
       DynamicUser=yes
@@ -57,15 +57,15 @@ write_files:
       Restart=on-failure
       [Install]
       WantedBy=multi-user.target
-  - path: /usr/local/share/tmux-jira-vm/tmux-jira.config
+  - path: /usr/local/share/tmux-jira-views-vm/tmux-jira-views.config
     encoding: b64
     content: ${tmux_jira_config_b64}
     permissions: "0644"
-  - path: /usr/local/share/tmux-jira-vm/tmux-new-session.sh
+  - path: /usr/local/share/tmux-jira-views-vm/tmux-new-session.sh
     encoding: b64
     content: ${tmux_new_session_b64}
     permissions: "0755"
-  - path: /usr/local/share/tmux-jira-vm/ghostty.conf
+  - path: /usr/local/share/tmux-jira-views-vm/ghostty.conf
     encoding: b64
     content: ${ghostty_conf_b64}
     permissions: "0644"
@@ -115,8 +115,8 @@ runcmd:
   - dconf update
   # starship prompt (binary pinned, config copied as the user so ~/.config stays user-owned)
   - curl -fsSL https://github.com/starship/starship/releases/download/v${starship_version}/starship-x86_64-unknown-linux-gnu.tar.gz | tar xz -C /usr/local/bin starship
-  - sudo -u ${user} -H install -D -m 0644 /usr/local/share/tmux-jira-vm/starship.toml /home/${user}/.config/starship.toml
-  - sudo -u ${user} -H install -D -m 0755 /usr/local/share/tmux-jira-vm/tmux-new-session.sh /home/${user}/.config/tmux/scripts/tmux-new-session.sh
+  - sudo -u ${user} -H install -D -m 0644 /usr/local/share/tmux-jira-views-vm/starship.toml /home/${user}/.config/starship.toml
+  - sudo -u ${user} -H install -D -m 0755 /usr/local/share/tmux-jira-views-vm/tmux-new-session.sh /home/${user}/.config/tmux/scripts/tmux-new-session.sh
   # Neovim (release tarball, Ubuntu's is too old for LazyVim) + LazyVim starter as the LazyVim NVIM_APPNAME
   - curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz | tar xz -C /opt
   - ln -sfn /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
@@ -127,14 +127,14 @@ runcmd:
   - sudo -u ${user} -H bash -c 'mkdir -p ~/vault-obsidian && echo "# Demo vault" > ~/vault-obsidian/README.md && zoxide add ~/vault-obsidian'
   - systemctl daemon-reload && systemctl enable --now fake-jira
   # install.sh keeps an existing config: this one points at the fake Jira
-  - sudo -u ${user} -H install -D -m 0600 /usr/local/share/tmux-jira-vm/tmux-jira.config /home/${user}/.config/tmux-jira/config
+  - sudo -u ${user} -H install -D -m 0600 /usr/local/share/tmux-jira-views-vm/tmux-jira-views.config /home/${user}/.config/tmux-jira-views/config
   # Ghostty (snap, classic) + the laptop config
   - snap wait system seed.loaded
   - snap install ghostty --classic --channel=${ghostty_snap_channel}
-  - sudo -u ${user} -H install -D -m 0644 /usr/local/share/tmux-jira-vm/ghostty.conf /home/${user}/.config/ghostty/config
+  - sudo -u ${user} -H install -D -m 0644 /usr/local/share/tmux-jira-views-vm/ghostty.conf /home/${user}/.config/ghostty/config
   - systemctl enable --now qemu-guest-agent
   - systemctl set-default graphical.target
-  - touch /var/lib/cloud/instance/tmux-jira-provisioned
+  - touch /var/lib/cloud/instance/tmux-jira-views-provisioned
 power_state:
   mode: reboot
   message: desktop installed, rebooting into GDM

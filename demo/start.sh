@@ -9,9 +9,9 @@ trap 'kill $! 2>/dev/null; TMUX_TMPDIR="$TMP" tmux kill-server 2>/dev/null; rm -
 
 export XDG_CONFIG_HOME="$TMP/xdg" TMUX_TMPDIR="$TMP" TMUX_PLUGIN_MANAGER_PATH="$TMP/plugins" PATH="$ROOT/demo/bin:$PATH" DEMO_DIR="$ROOT/demo"
 unset TMUX
-mkdir -p "$XDG_CONFIG_HOME/tmux-jira" "$TMUX_TMPDIR" "$TMP/home/projects/tmux-jira-views"
+mkdir -p "$XDG_CONFIG_HOME/tmux-jira-views" "$TMUX_TMPDIR" "$TMP/home/projects/tmux-jira-views"
 git clone -q --depth 1 https://github.com/omerxx/catppuccin-tmux "$TMUX_PLUGIN_MANAGER_PATH/catppuccin-tmux"
-cat >"$XDG_CONFIG_HOME/tmux-jira/config" <<CFG
+cat >"$XDG_CONFIG_HOME/tmux-jira-views/config" <<CFG
 JIRA_URL="http://127.0.0.1:$PORT"
 JIRA_TOKEN_CMD="echo fake-token"
 JIRA_EXCLUDED_STATUSES="Waiting for customer, Awaiting approval"

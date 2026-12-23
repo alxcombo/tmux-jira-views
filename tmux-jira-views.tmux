@@ -2,14 +2,14 @@
 # tmux-jira-views: TPM entry point (also run by install.sh).
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 QDIR="$(printf %q "$DIR")"   # shell-escaped, for commands run by tmux
-CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira"
+CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira-views"
 
 opt() { local v; v="$(tmux show-option -gqv "$1")"; echo "${v:-$2}"; }
 
 chmod +x "$DIR"/scripts/*.sh
 tmux set-option -g @jira-views-dir "$DIR"
 
-if [[ ! -f "$CONF_DIR/config" ]]; then
+if [[ ! -f "$CONF_DIR/config" && ! -f "${XDG_CONFIG_HOME:-$HOME/.config}/tmux-jira/config" ]]; then
   install -D -m 0600 "$DIR/config/config.example" "$CONF_DIR/config"
   tmux display-message "tmux-jira-views: created $CONF_DIR/config, set JIRA_URL and your token"
 fi

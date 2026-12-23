@@ -40,7 +40,7 @@ resource "libvirt_cloudinit_disk" "init" {
     upgrade_packages      = var.upgrade_packages
     fake_jira_server_b64  = base64encode(file("${path.module}/../fake-jira/server.py"))
     fake_jira_tickets_b64 = base64encode(file("${path.module}/../fake-jira/tickets.json"))
-    tmux_jira_config_b64  = base64encode(file("${path.module}/files/tmux-jira.config"))
+    tmux_jira_config_b64  = base64encode(file("${path.module}/files/tmux-jira-views.config"))
     tmux_conf_b64         = base64encode(replace(file("${path.module}/files/tmux.conf"), "__HOME__", "/home/${var.user}"))
     tmux_new_session_b64  = base64encode(file("${path.module}/files/tmux-new-session.sh"))
   })

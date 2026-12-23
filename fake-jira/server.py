@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Tiny fake Jira Server/DC REST API (stdlib only), enough for tmux-jira.
+"""Tiny fake Jira Server/DC REST API (stdlib only), enough for tmux-jira-views.
 
 Endpoints: GET /rest/api/2/{search,issue/KEY,myself}, GET /browse/KEY.
 Auth: "Authorization: Bearer $FAKE_JIRA_TOKEN" (default: fake-token).
-JQL is NOT parsed: each tmux-jira view is recognised by a few markers.
+JQL is NOT parsed: each tmux-jira-views view is recognised by a few markers.
 Usage: server.py [--port 8080] [--data tickets.json]
 """
 import argparse, json, os, re, sys
